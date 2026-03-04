@@ -97,9 +97,17 @@ func main() {
 		var err error
 
 		if strings.HasPrefix(addr, "ss://") {
-			addr, cipher, password, err = parseURL(addr)
+			var urlCipher, urlPassword string
+			addr, urlCipher, urlPassword, err = parseURL(addr)
 			if err != nil {
 				log.Fatal(err)
+			}
+			// Use cipher/password from URL only if they are provided
+			if urlCipher != "" {
+				cipher = urlCipher
+			}
+			if urlPassword != "" {
+				password = urlPassword
 			}
 		}
 
@@ -158,9 +166,17 @@ func main() {
 		var err error
 
 		if strings.HasPrefix(addr, "ss://") {
-			addr, cipher, password, err = parseURL(addr)
+			var urlCipher, urlPassword string
+			addr, urlCipher, urlPassword, err = parseURL(addr)
 			if err != nil {
 				log.Fatal(err)
+			}
+			// Use cipher/password from URL only if they are provided
+			if urlCipher != "" {
+				cipher = urlCipher
+			}
+			if urlPassword != "" {
+				password = urlPassword
 			}
 		}
 
